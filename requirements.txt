@@ -1,0 +1,15 @@
+django>=4.2
+channels>=4.0
+djangorestframework
+gunicorn
+whitenoise
+dj-database-url
+psycopg2-binary
+django-crontab
+django-storages[boto3]
+boto3
+Pillow
+requests
+cloudinary
+django-cloudinary-storage
+python-dotenv

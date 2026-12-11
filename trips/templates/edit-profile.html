@@ -1,0 +1,162 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Edit Profile - Central Adventures{% endblock %}
+{% block content %}
+<section class="edit-profile-section container-small">
+    <div class="profile-header">
+        <h2 class="page-title">Edit Profile</h2>
+        <a href="{% url 'trips' %}" class="close-btn" title="Close">
+            <i class="fas fa-times"></i>
+        </a>
+    </div>
+    <p class="page-subtitle">Update your account information</p>
+
+    <form id="editProfileForm" class="profile-form" method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <!-- Profile Picture -->
+        <div class="form-group">
+            <label for="editProfilePicture">Profile Picture</label>
+            {% if profile.profile_picture %}
+                <div class="current-image">
+                    <img src="{{ profile.profile_picture.url }}" alt="Profile image" class="profile-img" />
+                </div>
+            {% endif %}
+            <input type="file" id="editProfilePicture" name="profile_picture" accept="image/*">
+            <div id="editImagePreview" class="image-preview"></div>
+        </div>
+
+        <!-- Name Fields -->
+        <div class="form-row">
+                <div class="form-group">
+                    <label for="editFirstName">First Name *</label>
+                    <input type="text" id="editFirstName" name="firstName" required value="{{ user.first_name }}">
+                </div>
+                <div class="form-group">
+                    <label for="editLastName">Last Name *</label>
+                    <input type="text" id="editLastName" name="lastName" required value="{{ user.last_name }}">
+                </div>
+        </div>
+
+        <!-- Username and Age -->
+        <div class="form-row">
+                <div class="form-group">
+                    <label for="editUsername">Username *</label>
+                    <input type="text" id="editUsername" name="username" required value="{{ user.username }}">
+                </div>
+                <div class="form-group">
+                    <label for="editAge">Age *</label>
+                    <input type="number" id="editAge" name="age" required min="18" max="100" value="{{ profile.age }}">
+                </div>
+        </div>
+
+        <!-- Email -->
+            <div class="form-group">
+                <label for="editEmail">Email *</label>
+                <input type="email" id="editEmail" name="email" required value="{{ user.email }}">
+            </div>
+
+        <!-- County -->
+            <div class="form-group">
+                <label for="editCounty">County *</label>
+                <select id="editCounty" name="county" required>
+                    <option value="">Select your county</option>
+                    {% if profile.county %}
+                        <option value="{{ profile.county }}" selected>{{ profile.county }}</option>
+                    {% endif %}
+                </select>
+            </div>
+
+        <!-- Constituency -->
+            <div class="form-group">
+                <label for="editConstituency">Constituency *</label>
+                <select id="editConstituency" name="constituency" required>
+                    <option value="">Select your constituency</option>
+                    {% if profile.constituency %}
+                        <option value="{{ profile.constituency }}" selected>{{ profile.constituency }}</option>
+                    {% endif %}
+                </select>
+            </div>
+
+        <!-- Bio -->
+            <div class="form-group">
+                <label for="editBio">Bio</label>
+                <textarea id="editBio" name="bio" rows="4" placeholder="Tell us about yourself...">{{ profile.bio }}</textarea>
+            </div>
+
+        <!-- Contact Info -->
+            <div class="form-group">
+                <label for="editContactInfo">Contact Info</label>
+                <input type="text" id="editContactInfo" name="contactInfo" placeholder="Phone or other contact" value="{{ profile.contact_info }}">
+            </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Save Changes</button>
+            <a href="{% url 'trips' %}" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
+</section>
+
+<style>
+.profile-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    position: relative;
+}
+
+.profile-header .page-title {
+    margin: 0;
+    flex: 1;
+}
+
+.close-btn {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--sand-light);
+    border-radius: 50%;
+    color: var(--text-dark);
+    text-decoration: none;
+    transition: all 0.2s;
+    font-size: 1.3rem;
+}
+
+.close-btn:hover {
+    background: var(--primary-color);
+    color: white;
+}
+
+.form-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
+
+.form-actions .btn {
+    flex: 1;
+    min-width: 150px;
+}
+
+@media (max-width: 600px) {
+    .profile-header {
+        margin-bottom: 20px;
+    }
+    
+    .form-actions {
+        flex-direction: column;
+    }
+    
+    .form-actions .btn {
+        width: 100%;
+    }
+}
+</style>
+{% endblock %}
+{% block extra_scripts %}
+    <script src="{% static 'js/profile-preview.js' %}"></script>
+    <script src="{% static 'js/kenya-locations.js' %}"></script>
+{% endblock %}

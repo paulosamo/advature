@@ -1,0 +1,119 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Central Adventures{% endblock %}</title>
+    <link rel="icon" type="image/png" href="{% static 'images/favvicon.png' %}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Merriweather:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'images/styles/css/styles.css' %}">
+    <link rel="stylesheet" href="{% static 'css/loader.css' %}">
+    <link rel="stylesheet" href="{% static 'images/styles/css/notifications.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    {% block extra_head %}{% endblock %}
+</head>
+<meta name="csrf_token" content="{{ csrf_token }}">
+<body class="site-root">
+    <!-- Custom Loader -->
+    <div id="page-loader" class="page-loader">
+        <div class="loader-container">
+            <div class="dot dot-1"></div>
+            <div class="dot dot-2"></div>
+            <div class="dot dot-3"></div>
+            <div class="dot dot-4"></div>
+            <div class="dot dot-5"></div>
+        </div>
+    </div>
+
+    <header class="main-header">
+        <div class="header-content container">
+            <a class="site-title" href="{% url 'home' %}">Central Adventures</a>
+            <nav class="main-nav">
+                <a href="{% url 'home' %}" class="nav-link">Home</a>
+                {% if user.is_authenticated %}
+                    <a href="{% url 'trips' %}" class="nav-link">Bookings</a>
+                    <a href="{% url 'gallery' %}" class="nav-link">Gallery</a>
+                    <a href="{% url 'management' %}" class="nav-link">Leadership</a>
+                    <a href="{% url 'contact_us' %}" class="nav-link">Contacts</a>
+                {% endif %}
+            </nav>
+            <div class="user-nav">
+                {% if user.is_authenticated %}
+                    <!-- Profile Dropdown for Authenticated Users -->
+                    <div class="profile-dropdown">
+                        {% if user.profile.profile_picture %}
+                            <button class="profile-btn dropdown-toggle">
+                                <img src="{{ user.profile.profile_picture.url }}" alt="{{ user.username }}" class="nav-avatar" />
+                            </button>
+                        {% else %}
+                            <button class="profile-btn dropdown-toggle">
+                                <i class="fas fa-user-circle"></i>
+                            </button>
+                        {% endif %}
+                        <div class="dropdown-menu">
+                            <a href="{% url 'edit_profile' %}" class="dropdown-item">
+                                <i class="fas fa-user"></i> Profile
+                            </a>
+                            <hr class="dropdown-divider">
+                            <a href="{% url 'logout' %}" class="dropdown-item logout-link">
+                                <i class="fas fa-sign-out-alt"></i> Logout
+                            </a>
+                        </div>
+                    </div>
+                {% else %}
+                    <!-- Auth Links for Non-Authenticated Users -->
+                    <a href="{% url 'login' %}" class="nav-link">Login</a>
+                    <a href="{% url 'signup' %}" class="nav-link btn-nav">Sign up</a>
+                {% endif %}
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        {% if messages %}
+            <div class="messages container">
+                {% for message in messages %}
+                    <div class="message {{ message.tags }}">{{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Central Adventures</h4>
+                    <p>Explore Kenya's Beauty</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#" class="social-link" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/centraladventures.k?igsh=OGlybWdsYjA1ZXE=" class="social-link" title="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.tiktok.com/@centraladventures.k?_r=1&_t=ZM-91uQuWR2VWl" class="social-link" title="Tiktok"><i class="fab fa-tiktok"></i></a>
+                        <a href="https://youtube.com/@cyra_ke?si=O5nLF2-ht0X62huC" class="social-link" title="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p>Email:centraladventurers@gmail.com</p>
+                    <p>Phone: +254 740 596 569</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Central Adventures. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{% static 'js/loader.js' %}"></script>
+    <script src="{% static 'js/notifications.js' %}"></script>
+    <script src="{% static 'js/main.js' %}"></script>
+    {% block extra_scripts %}{% endblock %}
+</body>
+</html>
